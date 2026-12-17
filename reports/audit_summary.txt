@@ -1,0 +1,114 @@
+=== 1. SPLIT INVENTORY & LABEL BALANCE ===
+wdcproducts50cc50rnd000un_train_small.json.gz | rows=  2500 | pos=  500 (20.00%) | neg= 2000 (80.00%) | hard_neg= 1000
+wdcproducts50cc50rnd000un_train_medium.json.gz | rows=  6000 | pos= 1500 (25.00%) | neg= 4500 (75.00%) | hard_neg= 3000
+wdcproducts50cc50rnd000un_train_large.json.gz | rows= 19607 | pos= 8339 (42.53%) | neg=11268 (57.47%) | hard_neg= 8451
+wdcproducts50cc50rnd000un_valid_small.json.gz | rows=  2500 | pos=  500 (20.00%) | neg= 2000 (80.00%) | hard_neg= 1000
+wdcproducts50cc50rnd000un_valid_medium.json.gz | rows=  3500 | pos=  500 (14.29%) | neg= 3000 (85.71%) | hard_neg= 2000
+wdcproducts50cc50rnd000un_valid_large.json.gz | rows=  4500 | pos=  500 (11.11%) | neg= 4000 (88.89%) | hard_neg= 3000
+wdcproducts50cc50rnd000un_gs.json.gz          | rows=  4500 | pos=  500 (11.11%) | neg= 4000 (88.89%) | hard_neg= 3000
+wdcproducts50cc50rnd050un_gs.json.gz          | rows=  4500 | pos=  500 (11.11%) | neg= 4000 (88.89%) | hard_neg= 3000
+wdcproducts50cc50rnd100un_gs.json.gz          | rows=  4500 | pos=  500 (11.11%) | neg= 4000 (88.89%) | hard_neg= 3000
+
+=== 2. IDENTIFIER & CLUSTER OVERLAP ACROSS OFFICIAL SPLITS ===
+wdcproducts50cc50rnd000un_train_large.json.gz | unique_ids= 2817 | unique_clusters=  500 | unique_pairs=19607
+wdcproducts50cc50rnd000un_valid_large.json.gz | unique_ids= 1000 | unique_clusters=  500 | unique_pairs= 4500
+wdcproducts50cc50rnd000un_gs.json.gz          | unique_ids= 1000 | unique_clusters=  500 | unique_pairs= 4500
+wdcproducts50cc50rnd050un_gs.json.gz          | unique_ids= 1000 | unique_clusters=  500 | unique_pairs= 4500
+wdcproducts50cc50rnd100un_gs.json.gz          | unique_ids= 1000 | unique_clusters=  500 | unique_pairs= 4500
+Overlap train_large vs wdcproducts50cc50rnd000un_valid_large.json.gz -> id_overlap=0 (0.00%), cluster_overlap=500 (100.00%), pair_overlap=0
+Overlap train_large vs wdcproducts50cc50rnd000un_gs.json.gz     -> id_overlap=0 (0.00%), cluster_overlap=500 (100.00%), pair_overlap=0
+Overlap train_large vs wdcproducts50cc50rnd050un_gs.json.gz     -> id_overlap=274 (27.40%), cluster_overlap=250 (50.00%), pair_overlap=148
+Overlap train_large vs wdcproducts50cc50rnd100un_gs.json.gz     -> id_overlap=0 (0.00%), cluster_overlap=0 (0.00%), pair_overlap=0
+Within wdcproducts50cc50rnd000un_train_large.json.gz -> rows=19607, unique_undirected_pairs=19607
+Within wdcproducts50cc50rnd000un_valid_large.json.gz -> rows=4500, unique_undirected_pairs=4500
+Within wdcproducts50cc50rnd000un_gs.json.gz       -> rows=4500, unique_undirected_pairs=4500
+Within wdcproducts50cc50rnd050un_gs.json.gz       -> rows=4500, unique_undirected_pairs=4500
+Within wdcproducts50cc50rnd100un_gs.json.gz       -> rows=4500, unique_undirected_pairs=4500
+
+=== 3. MISSINGNESS ANALYSIS (train_large) ===
+Unique products in train_large: 2817
+  Product-level missing title         :     0 / 2817 (0.00%)
+  Product-level missing description   :   744 / 2817 (26.41%)
+  Product-level missing brand         :  1786 / 2817 (63.40%)
+  Product-level missing price         :   194 / 2817 (6.89%)
+  Product-level missing priceCurrency :   269 / 2817 (9.55%)
+Pair-level availability in train_large:
+  Pair title         : both_present=19607 (100.00%) | one_present=    0 (0.00%) | both_missing=    0 (0.00%)
+  Pair description   : both_present=11059 (56.40%) | one_present= 6805 (34.71%) | both_missing= 1743 (8.89%)
+  Pair brand         : both_present= 2857 (14.57%) | one_present= 8598 (43.85%) | both_missing= 8152 (41.58%)
+  Pair price         : both_present=17061 (87.01%) | one_present= 2396 (12.22%) | both_missing=  150 (0.77%)
+  Pair priceCurrency : both_present=16033 (81.77%) | one_present= 3305 (16.86%) | both_missing=  269 (1.37%)
+
+=== 4. PRICE & CURRENCY CONSISTENCY (train_large) ===
+Top 15 currencies (unique products):
+  EUR       :   583 (20.70%)
+  USD       :   462 (16.40%)
+  GBP       :   428 (15.19%)
+  AUD       :   273 (9.69%)
+  CAD       :    91 (3.23%)
+  PLN       :    74 (2.63%)
+  SEK       :    59 (2.09%)
+  NZD       :    54 (1.92%)
+  ZAR       :    51 (1.81%)
+  RON       :    46 (1.63%)
+  NOK       :    44 (1.56%)
+  DKK       :    38 (1.35%)
+  AED       :    33 (1.17%)
+  TRY       :    31 (1.10%)
+  HUF       :    30 (1.06%)
+Non-null price strings=2623, unparseable=2, <=0=42, >100,000=21, min=-1.00, median=129.98, max=4736850.00
+Matching pairs (label=1, n=8339): both valid >0 prices=6976 (83.66%), same currency=1246 (14.94%), different currency=5351
+  Same-currency matching pairs rel_price_diff: median=0.163, p90=0.915, >0.50 count=276
+
+=== 5. PRODUCT DOMAIN / CATEGORY PROFILING (unique products in train_large) ===
+  Electronics, PC & Networking       :  1589 (56.41%)
+  Other / Uncategorized              :   785 (27.87%)
+  Mobile, Audio & Cameras            :   251 (8.91%)
+  Home, Kitchen & Appliances         :    90 (3.19%)
+  Fashion, Footwear & Accessories    :    80 (2.84%)
+  Tools, Hardware & Industrial       :    17 (0.60%)
+  Toys, Games & Media                :     4 (0.14%)
+  Beauty, Health & Grocery           :     1 (0.04%)
+
+=== 6. MODEL NUMBERS, UNITS & PACKAGE QUANTITIES COVERAGE (unique products) ===
+  Title has alphanumeric model token :  1973 / 2817 (70.04%)
+  Title/desc has measurement unit    :  1576 / 2817 (55.95%)
+  Title/desc has pack/quantity cue   :   315 / 2817 (11.18%)
+  Top 15 unit tokens: [('gb', 859), ('mm', 711), ('tb', 331), ('mb', 312), ('mhz', 203), ('m', 196), ('mbps', 178), ('g', 177), ('ghz', 136), ('v', 121), ('w', 112), ('ml', 105), ('cm', 77), ('hz', 61), ('in', 58)]
+
+=== 7. REPRESENTATIVE RAW PAIRS (train_large) ===
+
+--- MATCH (label=1, both have price/brand) ---
+[1] pair_id=56034511#24655875 | label=1 | hard_neg=False | clusters=(373003, 373003)
+  LEFT : title='TP-Link AC600 T2U Wireless USB Nano Adapter' | brand='TP-Link' | price='12.95' 'EUR'
+  RIGHT: title='TP-Link Archer T2U Nano AC600 WLAN USB Stick (433 MBit/s)' | brand='TP-Link' | price='13.93' 'EUR'
+[2] pair_id=59671298#90893220 | label=1 | hard_neg=False | clusters=(2533164, 2533164)
+  LEFT : title='Relgio DANIEL WELLINGTON Classic Black Cornwall' | brand='DANIEL WELLINGTON' | price='139.00' 'EUR'
+  RIGHT: title='Daniel Wellington Classic Black Cornwall Watch | Rose Gold 36mm' | brand='Daniel Wellington' | price='175.00' 'USD'
+
+--- MATCH (label=1, missing brand or price) ---
+[1] pair_id=52762800#29733439 | label=1 | hard_neg=False | clusters=(53163, 53163)
+  LEFT : title='Card de Memorie MicroSDXC Kingston Canvas Select 80R, 64GB, Clasa 10 UHS-I, 80/10 MB/s, adaptor SD' | brand=None | price='42.0168' 'RON'
+  RIGHT: title='Kingston Canvas Select UHS-I, 64 GB' | brand=None | price='2.3E1' 'EUR'
+[2] pair_id=18363535#60088869 | label=1 | hard_neg=False | clusters=(1164344, 1164344)
+  LEFT : title='Scheda di rete wireless n 300mbps usb tp-link tl-wn821n' | brand=None | price='9.26' 'EUR'
+  RIGHT: title='ADAPTADOR INALAMBRICO TP-LINK/USB 2.0/N300/QSS/TL-WN821N' | brand=None | price='175.5' 'MXN'
+
+--- HARD NEGATIVE (label=0, is_hard_negative=True) ---
+[1] pair_id=83507493#35669685 | label=0 | hard_neg=True | clusters=(466493, 97189)
+  LEFT : title='TP-LINK TL-WN781ND 150Mbps Wireless N PCI Express Adapter' | brand=None | price='4599' 'HUF'
+  RIGHT: title='TP-Link TL-WN725N Wireless N Nano USB Adapter 150Mbps' | brand=None | price=None None
+[2] pair_id=5108805#25440891 | label=0 | hard_neg=True | clusters=(356251, 104011)
+  LEFT : title='Cooler Master MasterCase H500 RGB Case' | brand='Cooler Master' | price='149' 'AUD'
+  RIGHT: title='Cooler Master MasterLiquid ML120R RGB All In One Liquid Cooler' | brand='Cooler Master' | price='99.98' 'GBP'
+[3] pair_id=19403571#79577197 | label=0 | hard_neg=True | clusters=(516888, 1068570)
+  LEFT : title='ASUS ROG Strix B550-F Gaming Motherboard' | brand=None | price='289.00' 'AUD'
+  RIGHT: title='Motherboard Asus ROG STRIX Z390-I GAMING' | brand='Asus' | price='239.00' 'EUR'
+
+--- EASY NEGATIVE (label=0, is_hard_negative=False) ---
+[1] pair_id=93018058#74516430 | label=0 | hard_neg=False | clusters=(2058376, 318597)
+  LEFT : title='Swiss Military Hanowa 06-6278.04.001.07 Navalus Damen 36mm 10ATM' | brand=None | price='598,00 лв' 'BGN'
+  RIGHT: title='Epson T596 Light Light Black 350 ml' | brand='EPSON' | price='157.79' 'EUR'
+[2] pair_id=23384019#44669943 | label=0 | hard_neg=False | clusters=(1263992, 336149)
+  LEFT : title='Blackmagic ATEM Production Studio 4K' | brand=None | price='1.629E5' 'INR'
+  RIGHT: title='Sony 70-200mm f4 G OSS FE Lens (SEL70200G)' | brand=None | price='1149' 'GBP'
